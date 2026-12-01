@@ -67,6 +67,8 @@
     <version.com.google.dagger>2.60.1</version.com.google.dagger>
     <!--    <version.com.google.guava>33.3.1-jre</version.com.google.guava>-->
     <version.com.google.guava>33.8.0-jre</version.com.google.guava>
+    <!-- https://central.sonatype.com/artifact/com.google.inject/guice/versions -->
+    <version.com.google.inject>7.0.0</version.com.google.inject>
     <version.maven-surefire>3.6.1</version.maven-surefire>
     <version.maven-javadoc-plugin>3.12.0</version.maven-javadoc-plugin>
     <!-- https://central.sonatype.com/artifact/jakarta.platform/jakarta.jakartaee-bom/versions -->
@@ -84,7 +86,7 @@
     <version.org.glassfish.hk2>4.0.3</version.org.glassfish.hk2>
     <!-- https://central.sonatype.com/artifact/org.jboss.weld/weld-junit5/versions -->
     <version.org.jboss.weld-junit>5.0.3.Final</version.org.jboss.weld-junit> <!-- weld-junit5; for weld 6 -->
-    <!-- https://central.sonatype.com/artifact/org.jboss.weld.se/weld-se-core/versions -->
+    <!-- https://central.sonatype.com/artifact/org.jboss.weld/weld-core-bom/versions -->
     <version.org.jboss.weld.se>6.0.4.Final</version.org.jboss.weld.se> <!-- weld-se-core; cdi 4.1 (jakarta ee 11) -->
     <!-- https://central.sonatype.com/artifact/org.junit/junit-bom/versions -->
     <version.org.junit>6.1.3</version.org.junit>
@@ -103,8 +105,10 @@
     <dependencies>
       <dependency>
         <groupId>com.formdev</groupId>
-        <artifactId>flatlaf</artifactId>
+        <artifactId>flatlaf-bom</artifactId>
         <version>${version.com.formdev}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
       <!--
         Order-sensitive BOM imports: these must be declared BEFORE the other BOM imports so
@@ -174,10 +178,10 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
-      <dependency>
+      <dependency><!-- not guice-bom: it inherits guice-parent's pins (error_prone_annotations 2.18.0, jsr305 3.0.1) -->
         <groupId>com.google.inject</groupId>
         <artifactId>guice</artifactId>
-        <version>7.0.0</version>
+        <version>${version.com.google.inject}</version>
       </dependency>
       <dependency>
         <groupId>com.h2database</groupId>
@@ -229,11 +233,18 @@
         <version>${version.org.apache.openwebbeans}</version>
       </dependency>
       <dependency>
+        <groupId>org.apache.openwebbeans.bom</groupId>
+        <artifactId>bom</artifactId>
+        <version>${version.org.apache.openwebbeans}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
         <groupId>org.awaitility</groupId>
         <artifactId>awaitility</artifactId>
         <version>4.3.0</version>
       </dependency>
-      <dependency>
+      <dependency><!-- not hk2-bom: it pins asm 9.5, too old for Java 27 class files -->
         <groupId>org.glassfish.hk2</groupId>
         <artifactId>hk2</artifactId>
         <version>${version.org.glassfish.hk2}</version>
@@ -244,9 +255,11 @@
         <version>${version.org.jboss.weld-junit}</version>
       </dependency>
       <dependency>
-        <groupId>org.jboss.weld.se</groupId>
-        <artifactId>weld-se-core</artifactId>
+        <groupId>org.jboss.weld</groupId>
+        <artifactId>weld-core-bom</artifactId>
         <version>${version.org.jboss.weld.se}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
       <dependency>
         <groupId>org.projectlombok</groupId>
@@ -270,18 +283,10 @@
       <!--      </dependency>-->
       <dependency>
         <groupId>org.slf4j</groupId>
-        <artifactId>jul-to-slf4j</artifactId>
+        <artifactId>slf4j-bom</artifactId>
         <version>${version.org.slf4j}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.slf4j</groupId>
-        <artifactId>slf4j-api</artifactId>
-        <version>${version.org.slf4j}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.slf4j</groupId>
-        <artifactId>slf4j-jdk-platform-logging</artifactId>
-        <version>${version.org.slf4j}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
       <dependency>
         <groupId>org.springframework</groupId>
