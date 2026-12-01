@@ -31,6 +31,16 @@
       <artifactId>jakarta.inject-api</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency><!-- @Priority on HelloWorld_LoggingInterceptor -->
+      <groupId>jakarta.annotation</groupId>
+      <artifactId>jakarta.annotation-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency><!-- HelloWorld_Logging / HelloWorld_LoggingInterceptor, compiled in every profile -->
+      <groupId>jakarta.interceptor</groupId>
+      <artifactId>jakarta.interceptor-api</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -75,16 +85,6 @@
         <test>HelloWorldCdiSe_OpenWebBeans_Test</test>
       </properties>
       <dependencies>
-        <dependency>
-          <groupId>jakarta.interceptor</groupId>
-          <artifactId>jakarta.interceptor-api</artifactId>
-          <scope>provided</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.openwebbeans</groupId>
-          <artifactId>openwebbeans-junit5</artifactId>
-          <scope>test</scope>
-        </dependency>
         <dependency>
           <groupId>org.apache.openwebbeans</groupId>
           <artifactId>openwebbeans-se</artifactId>
@@ -149,11 +149,6 @@
         <test>HelloWorldCdiSe_OpenWebBeans_Junit5_Test</test>
       </properties>
       <dependencies>
-        <dependency>
-          <groupId>jakarta.interceptor</groupId>
-          <artifactId>jakarta.interceptor-api</artifactId>
-          <scope>provided</scope>
-        </dependency>
         <dependency>
           <groupId>org.apache.openwebbeans</groupId>
           <artifactId>openwebbeans-junit5</artifactId>
@@ -230,11 +225,6 @@
         <test>HelloWorldCdiSe_Weld_Test</test>
       </properties>
       <dependencies>
-        <dependency>
-          <groupId>org.jboss.weld</groupId>
-          <artifactId>weld-junit5</artifactId>
-          <scope>test</scope>
-        </dependency>
         <dependency>
           <groupId>org.jboss.weld.se</groupId>
           <artifactId>weld-se-core</artifactId>

@@ -22,7 +22,6 @@ package com.github.jinahya.hello.api._java_util_zip;
 
 import com.github.jinahya.hello.api.*;
 import com.github.jinahya.hello.api.annotations.*;
-import com.google.common.io.*;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.*;

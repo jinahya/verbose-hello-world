@@ -21,19 +21,8 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.dynatrace.hash4j</groupId>
-      <artifactId>hash4j</artifactId>
-      <scope>test</scope>
-      <version>0.31.0</version>
-    </dependency>
-    <dependency>
       <groupId>com.formdev</groupId>
       <artifactId>flatlaf</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.google.guava</groupId>
-      <artifactId>guava</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -46,22 +35,6 @@
       <artifactId>password4j</artifactId>
       <scope>test</scope>
     </dependency>
-    <dependency>
-      <groupId>com.password4j</groupId>
-      <artifactId>password4j-jca</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.squareup.okhttp3</groupId>
-      <artifactId>mockwebserver</artifactId>
-      <scope>test</scope>
-      <exclusions>
-        <exclusion>
-          <groupId>junit</groupId>
-          <artifactId>junit</artifactId>
-        </exclusion>
-      </exclusions>
-    </dependency>
     <!--    <dependency>-->
     <!--      <groupId>com.google.guava</groupId>-->
     <!--      <artifactId>guava</artifactId>-->
@@ -70,11 +43,6 @@
     <dependency>
       <groupId>commons-codec</groupId>
       <artifactId>commons-codec</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>commons-io</groupId>
-      <artifactId>commons-io</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -98,21 +66,11 @@
     <!--      <scope>compile</scope>-->
     <!--    </dependency>-->
     <dependency>
-      <groupId>org.apache.commons</groupId>
-      <artifactId>commons-text</artifactId>
+      <groupId>org.awaitility</groupId>
+      <artifactId>awaitility</artifactId>
       <scope>test</scope>
     </dependency>
-    <!--    <dependency>-->
-    <!--      <groupId>org.awaitility</groupId>-->
-    <!--      <artifactId>awaitility</artifactId>-->
-    <!--      <scope>test</scope>-->
-    <!--    </dependency>-->
-    <dependency>
-      <groupId>org.java-websocket</groupId>
-      <artifactId>Java-WebSocket</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
+    <dependency><!-- the reactive-streams-tck-*-junit-jupiter artifacts don't bring it in -->
       <groupId>org.reactivestreams</groupId>
       <artifactId>reactive-streams</artifactId>
       <scope>test</scope>
@@ -127,11 +85,6 @@
 <!--      <artifactId>reactive-streams-tck-flow</artifactId>-->
 <!--      <scope>test</scope>-->
 <!--    </dependency>-->
-    <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>jul-to-slf4j</artifactId>
-      <scope>test</scope>
-    </dependency>
     <dependency>
       <groupId>org.wiremock</groupId>
       <artifactId>wiremock-standalone</artifactId>
