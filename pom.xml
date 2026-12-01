@@ -79,7 +79,7 @@
     <!-- https://central.sonatype.com/artifact/io.micronaut.platform/micronaut-platform/versions -->
     <version.io.micronaut.platform>5.2.6</version.io.micronaut.platform>
     <!-- https://central.sonatype.com/artifact/io.quarkus.platform/quarkus-bom/versions -->
-    <version.io.quarkus.platform>3.40.1.2</version.io.quarkus.platform>
+    <version.io.quarkus.platform>4.0.1</version.io.quarkus.platform>
     <!-- https://central.sonatype.com/artifact/org.apache.openwebbeans/openwebbeans-junit5/versions -->
     <!--    <version.org.apache.openwebbeans>4.0.3</version.org.apache.openwebbeans>-->
     <version.org.apache.openwebbeans>4.1.1</version.org.apache.openwebbeans> <!-- cdi 4.1 (jakarta ee 11) -->
